@@ -44,22 +44,6 @@ document.addEventListener("click", function(e) {
   }
 });
 
-// TOMBOL BERPINDAH TEMPAT
-function pindahTempat() {
-  const maxX = window.innerWidth - tombol.offsetWidth - 20;
-  const maxY = window.innerHeight - tombol.offsetHeight - 20;
-
-  const x = 10 + Math.random() * Math.max(0, maxX);
-  const y = 10 + Math.random() * Math.max(0, maxY);
-
-  tombol.style.left = x + "px";
-  tombol.style.top = y + "px";
-  tombol.style.transform = "none";
-}
-
-// Mouse mendekati tombol
-tombol.addEventListener("mouseenter", pindahTempat);
-
 // Tombol diklik untuk menuju halaman kedua
 tombol.addEventListener("click", function() {
   window.location.href = "halaman2.html";

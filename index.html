@@ -5,11 +5,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Web Gabut ✨</title>
-  <link rel="stylesheet" href="style.css">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      background: linear-gradient(
+        135deg,
+        #090019,
+        #180b38,
+        #001b35
+      );
+
+      display: flex;
+      justify-content: center;
+      align-items: center;
+
+      font-family: Arial, sans-serif;
+      color: white;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 35px;
+      color: #e5baff;
+      text-shadow: 0 0 20px #b44dff;
+      margin-bottom: 20px;
+    }
+
+    p {
+      color: #ccc;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 14px 30px;
+      border: 1px solid #d28aff;
+      border-radius: 30px;
+      background: #8a2be2;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 0 20px #a020f0;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background: #b44dff;
+    }
+
+    .spark {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      font-size: 20px;
+    }
+  </style>
 </head>
+
 <body>
 
   <div class="container">
+
     <h1>✨ Welcome to My World ✨</h1>
 
     <p>Klik di mana saja untuk melihat keajaiban!</p>
@@ -17,8 +85,63 @@
     <button id="kabur">
       Klik Aku!
     </button>
+
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    // EFEK PERCIKAN BINTANG
+    document.addEventListener("click", function(e) {
+
+      for (let i = 0; i < 15; i++) {
+
+        const spark = document.createElement("span");
+
+        spark.className = "spark";
+
+        spark.innerHTML = ["✦", "✧", "✨", "★"][
+          Math.floor(Math.random() * 4)
+        ];
+
+        spark.style.left = e.clientX + "px";
+        spark.style.top = e.clientY + "px";
+
+        spark.style.color =
+          `hsl(${Math.random() * 360}, 100%, 75%)`;
+
+        document.body.appendChild(spark);
+
+        const angle = Math.random() * Math.PI * 2;
+        const distance = 40 + Math.random() * 100;
+
+        spark.animate([
+          {
+            transform: "translate(-50%, -50%) scale(0)",
+            opacity: 1
+          },
+          {
+            transform: `translate(
+              calc(-50% + ${Math.cos(angle) * distance}px),
+              calc(-50% + ${Math.sin(angle) * distance}px)
+            ) scale(1.5)`,
+            opacity: 0
+          }
+        ], {
+          duration: 800,
+          easing: "ease-out"
+        });
+
+        setTimeout(() => spark.remove(), 800);
+      }
+
+    });
+
+    // PINDAH KE HALAMAN KEDUA
+    document.getElementById("kabur").addEventListener("click", function() {
+
+      window.location.href = "halaman2.html";
+
+    });
+  </script>
+
 </body>
 </html>

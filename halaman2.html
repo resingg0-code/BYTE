@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pop The Balloons 🎈</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(
+        135deg,
+        #090019,
+        #241044,
+        #001b35
+      );
+      color: white;
+    }
+
+    /* HEADER */
+    .header {
+      position: absolute;
+      top: 30px;
+      width: 100%;
+      text-align: center;
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    h1 {
+      color: #e5baff;
+      text-shadow: 0 0 20px #b44dff;
+      font-size: 32px;
+    }
+
+    .info {
+      margin-top: 12px;
+      color: #ddd;
+      font-size: 16px;
+    }
+
+    /* TOMBOL KEMBALI */
+    .back {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+
+      padding: 11px 20px;
+      border: 1px solid #d28aff;
+      border-radius: 25px;
+
+      background: #8a2be2;
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+
+      box-shadow: 0 0 15px #a020f0;
+      transition: 0.3s;
+    }
+
+    .back:hover {
+      background: #b44dff;
+      transform: scale(1.08);
+    }
+
+    /* AREA BALON */
+    #game {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+
+    /* BALON */
+    .balloon {
+      position: absolute;
+      width: 65px;
+      height: 82px;
+
+      border-radius: 50% 50% 45% 45%;
+
+      cursor: pointer;
+      z-index: 5;
+
+      box-shadow:
+        inset -10px -8px 15px rgba(0,0,0,0.2),
+        inset 8px 8px 12px rgba(255,255,255,0.4),
+        0 0 15px rgba(255,255,255,0.2);
+
+      animation: float 3s ease-in-out infinite alternate;
+      transition: transform 0.15s;
+      touch-action: manipulation;
+    }
+
+    .balloon::before {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 27px;
+
+      border-left: 6px solid transparent;
+      border-right: 6px solid transparent;
+      border-bottom: 10px solid currentColor;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      width: 1px;
+      height: 55px;
+      background: rgba(255,255,255,0.6);
+
+      top: 98%;
+      left: 50%;
+    }
+
+    .balloon:hover {
+      transform: scale(1.12);
+    }
+
+    /* ANIMASI BALON */
+    @keyframes float {
+      from {
+        transform: translateY(0) rotate(-5deg);
+      }
+
+      to {
+        transform: translateY(-35px) rotate(5deg);
+      }
+    }
+
+    /* BALON PECAH */
+    .balloon.pop {
+      animation: pop 0.2s forwards;
+      pointer-events: none;
+    }
+
+    @keyframes pop {
+      to {
+        transform: scale(1.8);
+        opacity: 0;
+      }
+    }
+
+    /* PARTIKEL */
+    .particle {
+      position: absolute;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 20px;
+      animation: burst 0.7s forwards;
+    }
+
+    @keyframes burst {
+      to {
+        transform: translate(var(--x), var(--y)) scale(0);
+        opacity: 0;
+      }
+    }
+
+    /* PESAN */
+    .message {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: #e5baff;
+      text-align: center;
+      font-size: 15px;
+      width: 90%;
+      z-index: 100;
+      pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 24px;
+        margin-top: 45px;
+      }
+
+      .balloon {
+        width: 48px;
+        height: 63px;
+      }
+
+      .balloon::before {
+        left: 19px;
+      }
+
+      .back {
+        top: 12px;
+        right: 12px;
+        padding: 9px 14px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- TOMBOL KEMBALI -->
+  <a href="index.html" class="back">
+    ← Kembali
+  </a>
+
+  <!-- JUDUL -->
+  <div class="header">
+    <h1>🎈 POP THE BALLOONS 🎈</h1>
+
+    <div class="info">
+      Balon berhasil dipecahkan: <span id="score">0</span>
+    </div>
+  </div>
+
+  <!-- AREA PERMAINAN -->
+  <div id="game"></div>
+
+  <div class="message" id="message">
+    Pecahkan semua balon dengan cara mengkliknya! ✨
+  </div>
+
+  <script>
+    const game = document.getElementById("game");
+    const scoreText = document.getElementById("score");
+    const message = document.getElementById("message");
+
+    const colors = [
+      "#ff4d6d",
+      "#ffb703",
+      "#38bdf8",
+      "#c084fc",
+      "#4ade80",
+      "#fb7185",
+      "#facc15",
+      "#f472b6"
+    ];
+
+    const totalBalloons = 20;
+
+    let score = 0;
+    let remaining = 0;
+    let restarting = false;
+
+    // MEMBUAT BALON
+    function createBalloons() {
+
+      game.innerHTML = "";
+      remaining = totalBalloons;
+      restarting = false;
+
+      message.textContent =
+        "Pecahkan semua balon! 🎈";
+
+      for (let i = 0; i < totalBalloons; i++) {
+
+        const balloon = document.createElement("div");
+
+        balloon.className = "balloon";
+
+        const color =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        balloon.style.background = color;
+        balloon.style.color = color;
+
+        // POSISI ACAK
+        balloon.style.left =
+          (Math.random() * 88 + 3) + "%";
+
+        balloon.style.top =
+          (Math.random() * 68 + 20) + "%";
+
+        balloon.style.animationDuration =
+          (2 + Math.random() * 3) + "s";
+
+        balloon.style.animationDelay =
+          (Math.random() * 2) + "s";
+
+        // KLIK BALON
+        balloon.addEventListener("click", function() {
+
+          if (balloon.classList.contains("pop")) return;
+
+          balloon.classList.add("pop");
+
+          score++;
+          remaining++;
+
+          scoreText.textContent = score;
+
+          // EFEK PECAHAN
+          createParticles(balloon);
+
+          remaining -= 2;
+
+          setTimeout(() => {
+            balloon.remove();
+          }, 200);
+
+          // SEMUA BALON HABIS
+          if (remaining <= 0 && !restarting) {
+
+            restarting = true;
+
+            message.textContent =
+              "🎉 YEAY! SEMUA BALON PECAH! 🎉";
+
+            setTimeout(() => {
+              createBalloons();
+            }, 1200);
+          }
+
+        });
+
+        game.appendChild(balloon);
+      }
+    }
+
+    // EFEK PARTIKEL
+    function createParticles(balloon) {
+
+      const rect = balloon.getBoundingClientRect();
+
+      for (let i = 0; i < 12; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+        particle.textContent = ["✦", "✨", "★", "•"][
+          Math.floor(Math.random() * 4)
+        ];
+
+        particle.style.left =
+          (rect.left + rect.width / 2) + "px";
+
+        particle.style.top =
+          (rect.top + rect.height / 2) + "px";
+
+        particle.style.color =
+          colors[Math.floor(Math.random() * colors.length)];
+
+        particle.style.setProperty(
+          "--x",
+          (Math.random() * 140 - 70) + "px"
+        );
+
+        particle.style.setProperty(
+          "--y",
+          (Math.random() * 140 - 70) + "px"
+        );
+
+        document.body.appendChild(particle);
+
+        setTimeout(() => {
+          particle.remove();
+        }, 700);
+      }
+    }
+
+    // MULAI GAME
+    createBalloons();
+
+  </script>
+
+</body>
+</html>

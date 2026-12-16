@@ -1,0 +1,646 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letters For You 💌</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: #17102a;
+}
+
+/* BACKGROUND TROTOAR */
+.scene {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 65%, #58416f 0%, transparent 60%),
+    linear-gradient(180deg, #100d29 0%, #302047 65%, #66516c 100%);
+}
+
+/* BINTANG */
+.stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(2px 2px at 10% 20%, white 90%, transparent),
+    radial-gradient(2px 2px at 30% 35%, #eacaff 90%, transparent),
+    radial-gradient(2px 2px at 70% 15%, white 90%, transparent),
+    radial-gradient(2px 2px at 85% 40%, #eacaff 90%, transparent),
+    radial-gradient(2px 2px at 50% 10%, white 90%, transparent);
+  background-size: 180px 140px;
+  opacity: .7;
+}
+
+/* JALAN DAN TROTOAR */
+.sidewalk {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 25%;
+  background: repeating-linear-gradient(
+    90deg,
+    #51415d 0px,
+    #51415d 95px,
+    #68546f 97px,
+    #68546f 100px
+  );
+  border-top: 8px solid #88708c;
+}
+
+.road {
+  position: absolute;
+  bottom: 0;
+  height: 7%;
+  width: 100%;
+  background: #211d31;
+}
+
+/* JUDUL */
+.header {
+  position: absolute;
+  top: 30px;
+  width: 100%;
+  text-align: center;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: 30px;
+  color: #edcaff;
+  text-shadow: 0 0 20px #c084fc;
+}
+
+.header p {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #e5d6f5;
+}
+
+/* NAVIGASI */
+.navigation {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  display: flex;
+  gap: 10px;
+  z-index: 100;
+}
+
+.navigation a {
+  text-decoration: none;
+  color: white;
+  background: #873fc1;
+  border: 1px solid #d7a1ff;
+  border-radius: 25px;
+  padding: 10px 17px;
+  font-size: 13px;
+  box-shadow: 0 0 12px #a855f7;
+  transition: .3s;
+}
+
+.navigation a:hover {
+  background: #b65bfa;
+  transform: scale(1.07);
+}
+
+/* MESIN */
+.machine {
+  position: absolute;
+  left: 50%;
+  bottom: 19%;
+  transform: translateX(-50%);
+  width: 235px;
+  height: 365px;
+  border-radius: 20px;
+  background: linear-gradient(120deg, #a66bd0, #64358c, #47236c);
+  border: 4px solid #d4a6ef;
+  box-shadow:
+    0 0 20px #b66af5,
+    0 0 55px rgba(184, 103, 255, .35),
+    inset 0 0 15px rgba(255,255,255,.2);
+  z-index: 5;
+}
+
+/* ATAP MESIN */
+.machine::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: -10px;
+  width: calc(100% + 20px);
+  height: 18px;
+  border-radius: 10px;
+  background: #e3b6ff;
+  box-shadow: 0 0 15px #d8a0ff;
+}
+
+/* LAMPU MESIN */
+.machine-light {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  right: 15px;
+  height: 65px;
+  border-radius: 12px;
+  background: #28123e;
+  border: 2px solid #d6a2ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #f4d8ff;
+  font-size: 15px;
+  font-weight: bold;
+  text-shadow: 0 0 10px #ec9fff;
+  letter-spacing: 2px;
+}
+
+/* KACA MESIN */
+.machine-glass {
+  position: absolute;
+  top: 92px;
+  left: 15px;
+  width: 130px;
+  height: 145px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e9c9ff, #7444a0);
+  border: 3px solid #e4bdff;
+  box-shadow: inset 0 0 20px rgba(255,255,255,.3);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  padding: 10px;
+}
+
+.mini-letter {
+  background: #fff1fa;
+  border-radius: 5px;
+  height: 35px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 16px;
+  box-shadow: 0 0 8px white;
+}
+
+/* TOMBOL MESIN */
+.machine-buttons {
+  position: absolute;
+  top: 105px;
+  right: 12px;
+  width: 55px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+.machine-button {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  border: 3px solid #f0caff;
+  background: #9b4ec7;
+  box-shadow: 0 0 10px #edb4ff;
+}
+
+/* LUBANG KELUAR SURAT */
+.dispenser {
+  position: absolute;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 175px;
+  height: 47px;
+  border-radius: 8px;
+  background: #24122f;
+  border: 3px solid #d6a4f5;
+  box-shadow: inset 0 0 12px #000;
+  overflow: visible;
+  z-index: 6;
+}
+
+.dispenser::after {
+  content: "LETTER OUTLET";
+  position: absolute;
+  top: -17px;
+  width: 100%;
+  text-align: center;
+  color: #f2d8ff;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+/* TOMBOL AMBIL SURAT */
+.get-button {
+  position: absolute;
+  bottom: -65px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 145px;
+  padding: 12px;
+  border: none;
+  border-radius: 25px;
+  color: white;
+  font-weight: bold;
+  background: linear-gradient(135deg, #f08bc9, #9749da);
+  box-shadow: 0 0 15px #e28bff;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .3s;
+}
+
+.get-button:hover {
+  transform: translateX(-50%) scale(1.08);
+  box-shadow: 0 0 25px #ffb5fa;
+}
+
+.get-button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+/* SURAT KELUAR */
+.letter {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  bottom: 19%;
+  transform: translate(-50%, 0) scale(.5);
+  width: 115px;
+  height: 78px;
+  border-radius: 7px;
+  background: #fff4e9;
+  color: #9b5c91;
+  border: 2px solid #f3c6df;
+  box-shadow: 0 0 20px #ffc7ed;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 32px;
+  opacity: 0;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.letter.show {
+  animation: letterOut 1s forwards;
+  pointer-events: auto;
+}
+
+@keyframes letterOut {
+  0% {
+    opacity: 0;
+    bottom: 19%;
+    transform: translate(-50%, 0) scale(.5);
+  }
+
+  65% {
+    opacity: 1;
+    bottom: 35%;
+    transform: translate(-50%, 0) scale(1.05);
+  }
+
+  100% {
+    opacity: 1;
+    bottom: 34%;
+    transform: translate(-50%, 0) scale(1);
+  }
+}
+
+/* PETUNJUK */
+.instruction {
+  position: absolute;
+  bottom: 8%;
+  width: 100%;
+  text-align: center;
+  color: #f0d9ff;
+  font-size: 14px;
+  z-index: 10;
+}
+
+/* POPUP SURAT */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 5, 25, .85);
+  backdrop-filter: blur(8px);
+}
+
+.modal.active {
+  display: flex;
+}
+
+.paper {
+  width: 100%;
+  max-width: 390px;
+  min-height: 300px;
+  padding: 35px 25px;
+  background: #fff4ec;
+  color: #76516c;
+  border-radius: 8px;
+  box-shadow: 0 0 35px #e5aaff;
+  text-align: center;
+  animation: openPaper .5s ease;
+  position: relative;
+}
+
+@keyframes openPaper {
+  from {
+    opacity: 0;
+    transform: scale(.5) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+.paper h2 {
+  color: #c36cae;
+  margin-bottom: 20px;
+  font-family: Georgia, serif;
+}
+
+.paper p {
+  line-height: 1.8;
+  font-size: 16px;
+}
+
+.paper .heart {
+  font-size: 30px;
+  margin-bottom: 15px;
+}
+
+.close {
+  margin-top: 25px;
+  padding: 10px 25px;
+  border: none;
+  border-radius: 20px;
+  background: #c47ab8;
+  color: white;
+  cursor: pointer;
+}
+
+@media(max-width: 600px) {
+  .header {
+    top: 80px;
+  }
+
+  .header h1 {
+    font-size: 23px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
+  .navigation {
+    top: 12px;
+    right: 12px;
+  }
+
+  .navigation a {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .machine {
+    bottom: 21%;
+    transform: translateX(-50%) scale(.88);
+    transform-origin: bottom center;
+  }
+
+  .letter.show {
+    animation: letterOutMobile 1s forwards;
+  }
+
+  @keyframes letterOutMobile {
+    0% {
+      opacity: 0;
+      bottom: 21%;
+      transform: translate(-50%, 0) scale(.5);
+    }
+    65% {
+      opacity: 1;
+      bottom: 38%;
+      transform: translate(-50%, 0) scale(1.05);
+    }
+    100% {
+      opacity: 1;
+      bottom: 37%;
+      transform: translate(-50%, 0) scale(1);
+    }
+  }
+
+  .instruction {
+    bottom: 7%;
+    font-size: 12px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene">
+
+  <div class="stars"></div>
+
+  <!-- NAVIGASI -->
+  <div class="navigation">
+    <a href="halaman2.html">← Kembali</a>
+    <a href="halaman4.html">Lanjut →</a>
+  </div>
+
+  <!-- JUDUL -->
+  <div class="header">
+    <h1>💌 LETTERS FOR YOU 💌</h1>
+    <p>A little letter, a little happiness.</p>
+  </div>
+
+  <!-- TROTOAR -->
+  <div class="sidewalk"></div>
+  <div class="road"></div>
+
+  <!-- VENDING MACHINE -->
+  <div class="machine">
+
+    <div class="machine-light">
+      LETTERS<br>FOR YOU ♡
+    </div>
+
+    <div class="machine-glass">
+      <div class="mini-letter">💌</div>
+      <div class="mini-letter">💗</div>
+      <div class="mini-letter">💌</div>
+      <div class="mini-letter">🌷</div>
+      <div class="mini-letter">💌</div>
+      <div class="mini-letter">⭐</div>
+    </div>
+
+    <div class="machine-buttons">
+      <div class="machine-button"></div>
+      <div class="machine-button"></div>
+      <div class="machine-button"></div>
+    </div>
+
+    <!-- LUBANG SURAT -->
+    <div class="dispenser">
+      <button class="get-button" id="getButton">
+        GET YOUR LETTER 💌
+      </button>
+    </div>
+
+  </div>
+
+  <!-- SURAT KELUAR -->
+  <div class="letter" id="letter">
+    💌
+  </div>
+
+  <div class="instruction" id="instruction">
+    Klik tombol mesin untuk mengambil surat spesialmu ✨
+  </div>
+
+</div>
+
+<!-- POPUP ISI SURAT -->
+<div class="modal" id="modal">
+  <div class="paper">
+    <div class="heart">💗</div>
+    <h2 id="letterTitle">A Little Message For You</h2>
+    <p id="letterMessage"></p>
+    <button class="close" id="closeButton">
+      Close ♡
+    </button>
+  </div>
+</div>
+
+<script>
+
+const getButton = document.getElementById("getButton");
+const letter = document.getElementById("letter");
+const modal = document.getElementById("modal");
+const instruction = document.getElementById("instruction");
+
+const messages = [
+  {
+    title: "You Are Special 💗",
+    text: "Jangan pernah lupa bahwa kamu adalah seseorang yang berharga. Kamu mungkin tidak selalu menyadarinya, tetapi kehadiranmu bisa membawa kebahagiaan bagi orang lain."
+  },
+  {
+    title: "Keep Going 🌷",
+    text: "Tidak apa-apa kalau langkahmu hari ini terasa lambat. Yang penting kamu tidak berhenti. Percayalah, hal-hal indah juga sedang menunggumu di depan."
+  },
+  {
+    title: "For Your Tired Heart 🫂",
+    text: "Kalau hari ini terasa berat, istirahatlah sebentar. Kamu tidak harus selalu terlihat kuat. Kamu juga berhak merasa lelah dan mendapatkan ketenangan."
+  },
+  {
+    title: "You Deserve Happiness ⭐",
+    text: "Semoga lebih banyak hal baik datang kepadamu. Semoga senyummu lebih sering muncul dan semoga kamu selalu menemukan alasan untuk bahagia."
+  },
+  {
+    title: "Never Give Up 💜",
+    text: "Jangan bandingkan perjalananmu dengan orang lain. Setiap orang punya waktunya masing-masing. Kamu juga akan sampai pada tujuanmu."
+  },
+  {
+    title: "A Small Reminder 💌",
+    text: "Minum air yang cukup, makan dengan baik, istirahat yang cukup, dan jangan terlalu keras pada dirimu sendiri. Kamu juga perlu disayangi oleh dirimu sendiri."
+  },
+  {
+    title: "You Can Do It! ✨",
+    text: "Mungkin sekarang semuanya terasa sulit, tetapi bukan berarti kamu tidak mampu. Satu langkah kecil hari ini tetap merupakan sebuah kemajuan."
+  },
+  {
+    title: "Stay Beautiful 🌸",
+    text: "Tetaplah menjadi dirimu sendiri. Kamu tidak perlu berubah menjadi orang lain hanya untuk mendapatkan penerimaan. Dirimu yang sekarang juga punya keistimewaan."
+  }
+];
+
+let currentMessage = null;
+let letterReady = false;
+
+getButton.addEventListener("click", function() {
+
+  if (letterReady) return;
+
+  letterReady = true;
+  getButton.disabled = true;
+
+  // PILIH PESAN ACAK
+  currentMessage =
+    messages[Math.floor(Math.random() * messages.length)];
+
+  // ANIMASI SURAT KELUAR
+  letter.classList.remove("show");
+
+  void letter.offsetWidth;
+
+  letter.classList.add("show");
+
+  instruction.textContent =
+    "Yay! Suratmu sudah keluar. Klik suratnya! 💗";
+
+});
+
+
+// KLIK SURAT
+letter.addEventListener("click", function() {
+
+  if (!letterReady || !currentMessage) return;
+
+  document.getElementById("letterTitle").textContent =
+    currentMessage.title;
+
+  document.getElementById("letterMessage").textContent =
+    currentMessage.text;
+
+  modal.classList.add("active");
+
+});
+
+
+// TUTUP SURAT
+document.getElementById("closeButton")
+.addEventListener("click", function() {
+
+  modal.classList.remove("active");
+
+});
+
+
+// KLIK AREA LUAR UNTUK MENUTUP
+modal.addEventListener("click", function(e) {
+
+  if (e.target === modal) {
+    modal.classList.remove("active");
+  }
+
+});
+
+</script>
+
+</body>
+</html>
